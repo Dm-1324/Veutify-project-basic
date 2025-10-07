@@ -18,10 +18,10 @@
       <v-spacer></v-spacer>
 
       <div class="d-flex ga-6">
-        <v-btn class="navButtons" text>Home</v-btn>
-        <v-btn class="navButtons" text>Features</v-btn>
-        <v-btn class="navButtons" text>Pricing</v-btn>
-        <v-btn class="navButtons" text>Contact</v-btn>
+        <a href="#home"><v-btn class="navButtons" text>Home</v-btn></a>
+        <a href="#features"><v-btn class="navButtons" text>Features</v-btn></a>
+        <a href="#pricing"><v-btn class="navButtons" text>Pricing</v-btn></a>
+        <a href="#contact"><v-btn class="navButtons" text>Contact</v-btn></a>
       </div>
     </div>
   </v-app-bar>
@@ -39,7 +39,7 @@
       <v-list-item
         v-for="(item, index) in menuItems"
         :key="index"
-        @click="drawer = false"
+        @click="scrollToSection(item)"
         :elevation="1"
       >
         <v-list-item-title class="text-white">
@@ -57,12 +57,32 @@ export default {
     return {
       drawer: false,
       menuItems: ['Home', 'Features', 'Pricing', 'Contact'],
+      HEADER_HEIGHT: 75,
     }
+  },
+  methods: {
+    scrollToSection(item) {
+      this.drawer = false
+
+      const targetId = item.toLowerCase()
+      const element = document.getElementById(targetId)
+
+      if (element) {
+        const yOffset = -this.HEADER_HEIGHT
+        const y = element.getBoundingClientRect().top + window.scrollY + yOffset
+
+        window.scrollTo({ top: y, behavior: 'smooth' })
+      }
+    },
   },
 }
 </script>
 
 <style scoped>
+a {
+  text-decoration: none;
+  color: inherit;
+}
 .navButtons:hover {
   text-decoration: underline;
   background-color: white;

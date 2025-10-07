@@ -3,10 +3,10 @@
     <nav-bar title="DM"></nav-bar>
 
     <v-main>
-      <hero-section name="My App"></hero-section>
-      <features-section></features-section>
-      <pricing-section></pricing-section>
-      <contact-section></contact-section>
+      <hero-section name="My App" id="home"></hero-section>
+      <features-section id="features"></features-section>
+      <pricing-section id="pricing"></pricing-section>
+      <contact-section id="contact"></contact-section>
     </v-main>
     <footer-section></footer-section>
   </v-app>
@@ -30,3 +30,13 @@ export default {
   },
 }
 </script>
+
+<style>
+html {
+  scroll-behavior: smooth;
+}
+
+:target {
+  scroll-margin-top: 75px;
+}
+</style>
