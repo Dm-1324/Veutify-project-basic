@@ -18,10 +18,10 @@
       <v-spacer></v-spacer>
 
       <div class="d-flex ga-6">
-        <v-btn class="navButtons" text>Home</v-btn>
-        <v-btn class="navButtons" text>Features</v-btn>
-        <v-btn class="navButtons" text>Pricing</v-btn>
-        <v-btn class="navButtons" text>Contact</v-btn>
+        <router-link to="/home"><v-btn text class="navButtons">Home</v-btn></router-link>
+        <router-link to="/features"><v-btn text class="navButtons">Features</v-btn></router-link>
+        <router-link to="pricing"><v-btn text class="navButtons">Pricing</v-btn></router-link>
+        <router-link to="contact"><v-btn text class="navButtons">Contact</v-btn></router-link>
       </div>
     </div>
   </v-app-bar>
@@ -63,6 +63,10 @@ export default {
 </script>
 
 <style scoped>
+a {
+  text-decoration: none;
+  color: inherit;
+}
 .navButtons:hover {
   text-decoration: underline;
   background-color: white;

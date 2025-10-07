@@ -3,29 +3,26 @@
     <nav-bar title="DM"></nav-bar>
 
     <v-main>
-      <hero-section name="My App"></hero-section>
-      <features-section></features-section>
-      <pricing-section></pricing-section>
-      <contact-section></contact-section>
+      <router-view></router-view>
     </v-main>
+
     <footer-section></footer-section>
   </v-app>
 </template>
 
 <script>
+// Components used in the main layout (NavBar, FooterSection)
 import NavBar from './components/NavBar.vue'
-import HeroSection from './components/HeroSection.vue'
-import FeaturesSection from './components/FeaturesSection.vue'
-import PricingSection from './components/PricingSection.vue'
-import ContactSection from './components/ContactSection.vue'
 import FooterSection from './components/FooterSection.vue'
+
+// The routed components (HeroSection, FeaturesSection, etc.) are no longer
+// needed here as they are imported by Vue Router in main.js.
+// You only need to keep the imports for components used directly in this template.
+// Removed: HeroSection, FeaturesSection, PricingSection, ContactSection
+
 export default {
   components: {
     NavBar,
-    HeroSection,
-    FeaturesSection,
-    PricingSection,
-    ContactSection,
     FooterSection,
   },
 }
